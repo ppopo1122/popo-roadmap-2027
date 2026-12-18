@@ -2,7 +2,7 @@
 <html lang="ko">
 <head><!-- /frame-runtime -->
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=1280">
 <title>2027 포포 로드맵</title>
 <style>
 @font-face{font-family:'PopoH';src:url(roadmap-asset-1.woff2) format('woff2')}
@@ -186,93 +186,12 @@ nav a:focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
 .image-preview figcaption{color:var(--lav);font-size:13px;padding:4px 0}
 @media(max-width:630px){.image-preview{inset:auto 9px 38px;width:auto;padding:7px}.image-preview[data-kind=archive]{grid-template-columns:1fr}.image-preview[data-kind=archive] img{max-height:23dvh}}
 </style>
-<style id="mobile-layout">
-/* Keep the same palette and panel order in mobile browsers. */
-html{color-scheme:dark}
-body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-@media(max-width:630px){
-  nav .wrap{padding:8px 14px 0;gap:0}
-  nav .logo{min-height:28px}
-  nav ul{display:grid;grid-template-columns:.69fr 1.03fr .89fr 1.05fr 1.05fr;gap:2px;width:100%;overflow:visible}
-  nav ul a{text-align:center;font-size:clamp(10px,3.03vw,13px);padding:9px 2px;line-height:1.25}
-  .hero .wrap{gap:16px;align-content:center;padding-block:22px}
-  .hero h1{font-size:clamp(37px,10.9vw,61px)}
-  .hero p.lead{font-size:16px;padding-bottom:13px}
-  .hero .chips{gap:6px}
-  .hero .chip{font-size:12px;padding:4px 8px}
-  .hero img{width:min(72%,280px);max-height:32dvh}
-  #slides>section{align-items:start;padding:17px 0}
-  .sec-head{gap:6px 12px;margin-bottom:13px}
-  .sec-head .num{font-size:42px}
-  .sec-head h2{font-size:clamp(29px,8.8vw,39px)}
-  .sec-head p{font-size:14px;flex-basis:100%}
-  .card .top{padding:9px 13px}
-  .card .top h3{font-size:22px}
-  .card .body{padding:7px 13px 10px}
-  .card li{font-size:15px;line-height:1.46;padding-block:6px}
-  .card li:before{top:13px}
-  .goal{margin-top:15px}
-  .goal h3{font-size:21px}
-  .step .q{font-size:12px}
-  .step .n,.step.last .n{font-size:clamp(15px,4.25vw,23px)}
-  .step .s{font-size:11px}
-  .big{padding:14px 15px}
-  .big li{font-size:15px;line-height:1.46}
-  .parts{gap:5px}
-  .parts span{font-size:14px;padding:5px 8px}
-  .slide-footer{font-size:10px;padding:5px 10px calc(6px + env(safe-area-inset-bottom,0px))}
-}
-@media(max-width:355px){
-  nav .wrap{padding-inline:9px}
-  .wrap{padding-inline:13px}
-}
-</style>
-<style id="mobile-compact">
-@media(max-width:630px){
-  nav .wrap{min-height:0;padding-top:5px}
-  nav ul a{padding-block:7px}
-  #slides>section{padding-block:12px}
-  .sec-head{gap:4px 9px;margin-bottom:10px}
-  .sec-head .num{font-size:36px}
-  .sec-head h2{font-size:clamp(27px,7.8vw,39px)}
-  .sec-head p{line-height:1.35}
-  .card .top{padding:8px 10px;gap:4px 8px}
-  .card .top h3{font-size:clamp(17px,5.2vw,23px)}
-  .card .top .sub{font-size:12px}
-  .card .body{padding:6px 10px 8px}
-  .card li{padding:4px 0 4px 13px;font-size:14px;line-height:1.4}
-  .card li:before{width:6px;height:6px;top:11px}
-  .card .quote{font-size:19px;margin-bottom:3px}
-  .feature .ep{padding:7px 9px;margin-top:6px}
-  .feature .ep p{font-size:14px;margin-top:2px}
-  .preview-trigger{margin-bottom:2px}
-  .goal{margin-top:10px;padding:12px 9px}
-  .goal h3{margin-bottom:8px}
-  .step .dot{margin:6px auto 8px}
-  .principle,.grid2,.grid4{gap:8px}
-  .big{margin-top:8px;padding:12px 13px}
-  .big h3{margin-bottom:7px}
-  .big li{padding:5px 0 5px 14px;font-size:14px;line-height:1.4}
-  .big li:before{top:11px;width:6px;height:6px}
-  .parts{margin-bottom:4px}
-  .badge{font-size:12px;padding:1px 4px;margin:1px}
-}
-@media(min-width:320px) and (max-width:630px){
-  .flow{grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr);gap:5px}
-  .flow .arrow{transform:none;font-size:17px}
-  .principle,.grid2,.grid4,.big .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .big .cols{gap:10px}
-  .grid4 .feature{grid-column:1/-1;grid-row:auto}
-  .grid4 .feature ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
-  .grid4 .feature ul li{border-bottom:0}
-  #slides>#regular{padding-block:9px}
-  #regular .sec-head{margin-bottom:7px}
-  #regular .card .top{padding-block:6px}
-  #regular .card .body{padding-bottom:6px}
-  .parts{gap:3px}
-  .parts span{padding:3px 4px;font-size:12px}
-  .parts b{font-size:13px}
-}
+
+
+<style id="desktop-mobile">
+/* Phones use the desktop canvas and can zoom in as needed. */
+html{color-scheme:dark;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body.deck-ready.desktop-preview{min-height:0;height:min(100dvh,800px)}
 </style>
 </head>
 <body>
@@ -430,6 +349,13 @@ tabs.forEach((tab,index) => tab.addEventListener("keydown",event => {
 }));
 showSlide(location.hash.slice(1));
 document.body.classList.add("deck-ready");
+function fitDesktopPreview() {
+  const scaled = (window.visualViewport?.scale ?? 1) < 0.9;
+  document.body.classList.toggle("desktop-preview",navigator.maxTouchPoints > 0 && scaled);
+}
+window.addEventListener("load",fitDesktopPreview);
+window.visualViewport?.addEventListener("resize",fitDesktopPreview);
+fitDesktopPreview();
 </script>
 </body>
 </html>
