@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ko">
+<head><!-- /frame-runtime -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 포포 로드맵</title>
+<style>
+@font-face{font-family:'PopoH';src:url(roadmap-asset-1.woff2) format('woff2')}
+@font-face{font-family:'PopoPX';src:url(roadmap-asset-2.woff2) format('woff2')}
+:root{
+  --bg:#130E27; --bg2:#1C1538; --deep:#2E1A5C; --purple:#6A45F5; --purple2:#7440FA;
+  --lav:#C9B8FF; --lime:#C6F36B; --limeD:#5E9A12; --pink:#E5487F; --sky:#3D8EF0;
+  --mint:#16B89A; --yellow:#F2A20C; --paper:#F7F4FF; --ink:#2A2140; --ink2:#5B5277; --line:#E6DFF7;
+}
+*{box-sizing:border-box;margin:0;padding:0;word-break:keep-all}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#fff;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.h{font-family:"PopoH","GS혜자로운체","GS HYEJAROUN",sans-serif;font-weight:400;letter-spacing:-.5px}
+.px{font-family:"PopoPX","Galmuri11",monospace}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(19,14,39,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,184,255,.12)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+nav .logo{font-size:24px;display:flex;align-items:center;gap:10px}
+nav .logo i{width:12px;height:12px;background:var(--lime);display:inline-block;box-shadow:4px 4px 0 var(--purple)}
+nav ul{display:flex;gap:6px;list-style:none}
+nav ul a{display:block;padding:8px 14px;font-size:15px;font-weight:700;color:var(--lav);border-radius:2px}
+nav ul a:hover{background:rgba(201,184,255,.1);color:#fff}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 80% 90% at 20% 0%,#3B2A7A 0%,var(--bg) 70%)}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(201,184,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(201,184,255,.05) 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(#000 40%,transparent)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr 1fr;align-items:end;gap:20px;padding-top:80px}
+.tag{display:inline-block;background:var(--purple2);color:#fff;font-size:15px;padding:6px 12px;box-shadow:4px 4px 0 var(--deep)}
+.hero h1{font-size:96px;line-height:1.02;margin:22px 0 20px}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p.lead{font-size:20px;color:var(--lav);max-width:520px;padding-bottom:28px}
+.hero .chips{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:90px}
+.chip{font-size:14px;font-weight:700;padding:8px 14px;border:2px solid rgba(201,184,255,.3);color:#fff}
+.hero img{width:100%;max-width:440px;justify-self:center;display:block;filter:drop-shadow(0 20px 40px rgba(0,0,0,.45))}
+
+/* sections */
+section{padding:110px 0 30px}
+.sec-head{display:flex;align-items:flex-end;gap:22px;margin-bottom:40px}
+.sec-head .num{font-size:72px;line-height:.85;color:transparent;-webkit-text-stroke:2px var(--purple)}
+.sec-head h2{font-size:52px;line-height:1}
+.sec-head p{color:var(--lav);font-size:17px;margin-left:auto;text-align:right;max-width:380px}
+
+/* card */
+.card{background:var(--paper);color:var(--ink);position:relative;display:flex;flex-direction:column;
+  clip-path:polygon(0 8px,8px 8px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px));
+  transition:transform .2s ease}
+.card:hover{transform:translateY(-4px)}
+.card .top{background:var(--c,var(--purple));color:var(--tc,#fff);padding:18px 26px 16px;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px}
+.card .top h3{font-size:30px;line-height:1.1}
+.card .top .sub{font-size:13px;opacity:.88}
+.card .body{padding:22px 26px 24px;flex:1}
+.card ul{list-style:none}
+.card li{position:relative;padding:11px 0 11px 24px;font-size:18px;font-weight:600;line-height:1.45;border-bottom:1px solid var(--line)}
+.card li:last-child{border-bottom:0}
+.card li:before{content:"";position:absolute;left:0;top:20px;width:10px;height:10px;background:var(--b,var(--c,var(--purple)))}
+.card .quote{font-size:22px;font-weight:800;color:var(--deep);margin-bottom:6px}
+
+/* 01 */
+.flow{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:stretch}
+.flow .arrow{display:flex;align-items:center;font-size:56px;color:var(--lime)}
+.goal{margin-top:46px;background:var(--bg2);border:1px solid rgba(201,184,255,.15);padding:36px 40px 40px}
+.goal h3{font-size:30px;margin-bottom:34px;display:flex;justify-content:space-between;align-items:baseline}
+.goal h3 span{font-size:14px;color:var(--lav)}
+.track{position:relative;display:grid;grid-template-columns:repeat(5,1fr)}
+.track:before{content:"";position:absolute;left:10%;right:10%;top:44px;height:6px;background:linear-gradient(90deg,var(--purple),var(--lime))}
+.step{text-align:center;position:relative}
+.step .q{font-size:14px;color:var(--lav);height:24px}
+.step .dot{width:24px;height:24px;margin:12px auto 18px;background:#fff;border:5px solid var(--purple);transform:rotate(45deg)}
+.step .n{font-size:44px;line-height:1}
+.step .s{font-size:13px;color:var(--lav);margin-top:6px}
+.step.last .dot{background:var(--lime)}
+.step.last .n{color:var(--lime);font-size:50px}
+
+/* 02 */
+.principle{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.big{margin-top:24px;background:var(--deep);border-left:10px solid var(--lime);padding:34px 40px}
+.big h3{font-size:42px;line-height:1.15;margin-bottom:26px}
+.big .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.big li{list-style:none;position:relative;padding:12px 0 12px 26px;font-size:18px;color:#E4DEF7;border-bottom:1px solid rgba(201,184,255,.15)}
+.big li:before{content:"";position:absolute;left:0;top:21px;width:10px;height:10px;background:var(--lime)}
+.parts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.parts span{background:var(--c);color:var(--tc);font-weight:800;font-size:18px;padding:10px 16px}
+.parts b{color:var(--ink2);font-size:20px}
+
+/* 03 04 */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid4{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:24px}
+.grid4 .feature{grid-row:span 2}
+.feature .top h3{font-size:36px}
+.feature .ep{margin-top:18px;background:#fff;border:2px dashed var(--purple);padding:18px 20px}
+.feature .ep .px{font-size:13px;color:var(--purple)}
+.feature .ep p{font-weight:700;font-size:17px;margin-top:6px}
+.badge{display:inline-block;font-size:12px;font-weight:800;padding:4px 10px;background:rgba(42,33,64,.08);color:var(--ink2);margin:2px 4px 2px 0}
+
+footer{padding:90px 0 70px;text-align:center;color:var(--lav)}
+footer .h{font-size:40px;color:#fff;margin-bottom:10px}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}.hero h1{font-size:64px}.hero img{max-width:280px}
+  .flow,.principle,.grid2,.grid4,.big .cols{grid-template-columns:1fr}.flow .arrow{justify-content:center;transform:rotate(90deg)}
+  .grid4 .feature{grid-row:auto}.track{grid-template-columns:1fr 1fr}.track:before{display:none}
+  .sec-head{flex-wrap:wrap}.sec-head p{margin-left:0;text-align:left}nav ul{display:none}
+}
+html{scroll-behavior:auto}
+body{min-height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+body.deck-ready{height:100dvh;overflow:hidden;grid-template-columns:minmax(0,1fr)}
+nav{position:relative}
+nav .wrap{gap:14px;min-width:0}
+nav ul{display:flex;min-width:0;overflow-x:auto;scrollbar-width:thin}
+nav ul a{white-space:nowrap}
+nav ul a[aria-current="page"]{color:var(--lime);background:rgba(201,184,255,.12)}
+nav a:focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
+#slides{min-width:0;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
+#slides>[hidden]{display:none}
+#slides>.hero,#slides>section{min-height:100%;display:grid;align-items:center}
+#slides>.hero[hidden],#slides>section[hidden]{display:none}
+#slides>.hero>.wrap,#slides>section>.wrap{width:100%;min-width:0}
+.hero .wrap{align-items:center;padding-top:26px;padding-bottom:26px}
+.hero h1{font-size:clamp(54px,7.3vw,96px);margin:16px 0}
+.hero .chips{padding-bottom:0}
+.hero p.lead{padding-bottom:20px}
+.hero img{max-height:min(55dvh,440px);object-fit:contain}
+#slides>section{padding:24px 0}
+.sec-head{margin-bottom:clamp(16px,3dvh,32px)}
+.sec-head .num{font-size:clamp(42px,7dvh,68px)}
+.sec-head h2{font-size:clamp(34px,5.5dvh,52px)}
+.card .top{padding:12px 20px}
+.card .top h3{font-size:clamp(22px,3.8dvh,30px)}
+.card .body{padding:12px 20px 14px}
+.card li{font-size:clamp(14px,2.4dvh,18px);padding:7px 0 7px 21px}
+.card li:before{top:14px;width:8px;height:8px}
+.goal{margin-top:22px;padding:20px 26px}
+.goal h3{margin-bottom:14px;font-size:clamp(22px,3.8dvh,30px)}
+.step .dot{margin-bottom:10px}
+.step .n,.step.last .n{font-size:clamp(23px,5dvh,43px)}
+.big{margin-top:16px;padding:20px 26px}
+.big h3{font-size:clamp(25px,5dvh,40px);margin-bottom:13px}
+.big li{padding:7px 0 7px 19px;font-size:clamp(14px,2.4dvh,18px)}
+.big li:before{top:14px;width:8px;height:8px}
+.grid2,.grid4,.principle{gap:16px}
+.feature .ep{margin-top:10px;padding:10px 12px}
+.feature .ep p{font-size:15px}
+.slide-footer{padding:8px 14px 10px;font-size:12px}
+@media(max-width:900px){
+  .wrap{padding-inline:20px}
+  nav .logo{white-space:nowrap}
+  .hero .wrap{grid-template-columns:1.15fr .85fr}
+  .flow{grid-template-columns:1fr auto 1fr;gap:10px}
+  .flow .arrow{transform:none;font-size:32px}
+  .principle,.grid2,.big .cols{grid-template-columns:1fr 1fr}
+  .grid4{grid-template-columns:1.2fr 1fr 1fr}
+  .grid4 .feature{grid-row:span 2}
+  .track{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .track:before{display:block}
+}
+@media(max-width:630px){
+  nav .wrap{height:auto;min-height:64px;flex-wrap:wrap;gap:0;padding-top:8px}
+  nav .logo{font-size:19px}
+  nav ul{width:100%;flex:0 1 100%}
+  nav ul a{font-size:13px;padding:7px 9px}
+  .hero h1{font-size:clamp(40px,10vw,64px)}
+  .hero .wrap,.principle,.grid2,.grid4,.big .cols{grid-template-columns:1fr}
+  .hero img{max-height:30dvh}
+  .flow{grid-template-columns:1fr}
+  .flow .arrow{transform:rotate(90deg);justify-content:center;line-height:.8}
+  .grid4 .feature{grid-row:auto}
+  .goal{padding:14px 10px}
+  .track:before{display:none}
+  .step .n,.step.last .n{font-size:clamp(14px,4vw,24px)}
+  .step .dot{width:15px;height:15px;border-width:3px}
+}
+.preview-trigger{display:inline-block;background:transparent;color:var(--deep);border:1px solid currentColor;border-radius:3px;font:inherit;font-size:13px;font-weight:700;line-height:1.3;padding:3px 7px;cursor:pointer;margin-bottom:5px}
+.preview-trigger:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+.image-preview{position:fixed;z-index:30;inset:auto 22px 36px auto;display:grid;gap:9px;width:min(700px,calc(100% - 44px));padding:12px;background:var(--bg2);border:1px solid var(--lav);box-shadow:0 12px 34px #0009;pointer-events:none}
+.image-preview[hidden]{display:none}
+.image-preview[data-kind=archive]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.image-preview img{width:100%;max-height:54dvh;object-fit:contain;display:block}
+.image-preview figcaption{color:var(--lav);font-size:13px;padding:4px 0}
+@media(max-width:630px){.image-preview{inset:auto 9px 38px;width:auto;padding:7px}.image-preview[data-kind=archive]{grid-template-columns:1fr}.image-preview[data-kind=archive] img{max-height:23dvh}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="#top" class="logo h"><i></i>포포 2027</a>
+<ul aria-label="로드맵 페이지"><li><a href="#top">HOME</a></li><li><a href="#viewers">시청자 방향</a></li><li><a href="#direction">버추얼 IP</a></li><li><a href="#regular">고정 콘텐츠</a></li><li><a href="#special">시즌 콘텐츠</a></li></ul></div></nav>
+
+<main id="slides"><header class="hero" id="top" tabindex="-1"><div class="wrap">
+<div>
+<span class="tag px">2027 포포</span>
+<h1 class="h">버추얼 포포로<br><em>단단하게</em> 크기</h1>
+<p class="lead">유동보다 고정. 게임을 잘하는 포포보다, 게임하는 포포를 좋아하게 만드는 한 해.</p>
+<div class="chips"><span class="chip">고정 시청자 70~100명</span><span class="chip">버추얼 IP 확고히</span></div>
+</div>
+<img src="roadmap-asset-3.png" alt="포포">
+</div></header>
+
+<section id="viewers" tabindex="-1"><div class="wrap">
+<div class="sec-head"><span class="num h">01</span><h2 class="h">시청자 방향</h2><p>유동 파이도 좋지만, 고정 파이를 먼저</p></div>
+<div class="flow">
+<div class="card" style="--c:#8F88B3"><div class="top"><h3 class="h">유동 파이</h3><span class="sub px">지금 상황</span></div><div class="body"><ul>
+<li>버보라 · 반캠 같은 이벤트성 방송에 몰림</li><li>버추얼로 켜면 유동이 따라오지 않음</li><li>똥겜 · 종겜도 결국 유동 위주</li></ul></div></div>
+<div class="arrow h">→</div>
+<div class="card"><div class="top"><h3 class="h">고정 파이</h3><span class="sub px">우선 목표</span></div><div class="body"><ul>
+<li>뭘 해도 봐주는 사람</li><li>버추얼 포포 자체를 좋아하는 시청자</li><li>버추얼 IP와 캐릭터성을 확고하게</li></ul></div></div>
+</div>
+<div class="goal"><h3 class="h">2027 고정 시청자 목표</h3>
+<div class="track">
+<div class="step"><div class="q px">현재</div><div class="dot"></div><div class="n h">약 20명</div><div class="s">포피셜</div></div>
+<div class="step"><div class="q px">1분기</div><div class="dot"></div><div class="n h">35명</div></div>
+<div class="step"><div class="q px">2분기</div><div class="dot"></div><div class="n h">50명</div></div>
+<div class="step"><div class="q px">3분기</div><div class="dot"></div><div class="n h">60명</div></div>
+<div class="step last"><div class="q px">4분기</div><div class="dot"></div><div class="n h">70~100명</div></div>
+</div></div>
+</div></section>
+
+<section id="direction" tabindex="-1"><div class="wrap">
+<div class="sec-head"><span class="num h">02</span><h2 class="h">버추얼 IP</h2><p>게임이 바뀌어도 포포를 보러 오는 이유</p></div>
+<div class="principle">
+<div class="card"><div class="top"><h3 class="h">기획 기준</h3></div><div class="body"><ul>
+<li>버추얼의 매력을 보여줄 것</li><li>버추얼 IP를 확고히 할 수 있을 것</li></ul></div></div>
+<div class="card" style="--c:var(--lime);--tc:var(--deep);--b:var(--limeD)"><div class="top"><h3 class="h">상단 버추얼 방송 구성</h3></div><div class="body">
+<div class="parts" style="--tc:#fff"><span style="--c:var(--purple)">1부 소통</span><b>→</b><span style="--c:var(--deep)">2부 게임</span><b>→</b><span style="--c:var(--purple)">3부 소통</span></div>
+<ul><li>이미 고정층이 있는 버추얼이 게임 방송을 운영하는 방식의 예시</li><li>중간에 룰렛이나 이벤트성 콘텐츠 진행</li></ul></div></div>
+</div>
+<div class="big"><h3 class="h">게임을 잘하는 것보다,<br>게임하는 포포를 좋아하게</h3>
+<div class="cols"><ul>
+<li>상단 버추얼도 대부분 게임 방송, 그래도 고정은 단단함</li>
+<li>차이는 육수 — 캐릭터를 먼저 잘 우려놓은 것</li>
+<li>게임 연습 · 게임 깎기는 방송에서 할 필요 없음</li></ul><ul>
+<li>게임할 때 나오는 상황 · 멘트 · 장면이 귀엽고 재밌게</li>
+<li>잘하기만 하면 방송이 아니라 그냥 게임이 됨</li>
+<li>참고: 상단 버추얼의 기획 · 목소리 톤 · 진행 · 방송 시간</li></ul></div></div>
+</div></section>
+
+<section id="regular" tabindex="-1"><div class="wrap">
+<div class="sec-head"><span class="num h">03</span><h2 class="h">고정 · 신규 콘텐츠</h2><p>꾸준히 가져갈 것들과 새로 해볼 것들</p></div>
+<div class="grid4">
+<div class="card feature" data-preview="room"><div class="top"><h3 class="h">포포의 방포자이</h3><span class="sub px">전공 살린 콘텐츠</span></div><div class="body">
+<button type="button" class="preview-trigger" aria-controls="image-preview" aria-expanded="false">예시 이미지</button><p class="quote">"그렇게 살지 마세요"</p><ul>
+<li>시청자 · 스트리머 방 인테리어 컨설팅</li><li>방 구조 · 크기를 미리 받아 스케치업으로 제작</li><li>가구 배치 · 효율적으로 방 쓰는 법</li><li>인테리어 조언 · 소품 및 가구 추천</li></ul>
+<div class="ep"><div class="px">EP.1 신청자 · 도현님 (섭외 예정)</div><p>새로 이사 갈 스튜디오, 가구는 어디에 두고 어떻게 효율적으로 쓸까?</p></div>
+</div></div>
+<div class="card" data-preview="archive" style="--c:var(--lime);--tc:var(--deep);--b:var(--limeD)"><div class="top"><h3 class="h">똥겜녀</h3><span class="sub px">계속 갑니다</span></div><div class="body"><ul>
+<li>똥겜녀 전용 유튜브 — 풀영상 다시보기</li><li>아카이브에 리뷰 · 티어 · 영상 링크</li></ul><button type="button" class="preview-trigger" aria-controls="image-preview" aria-expanded="false">아카이브 이미지</button></div></div>
+<div class="card" style="--c:var(--sky)"><div class="top"><h3 class="h">카트라이더</h3><span class="sub px">대표 게임 만들기</span></div><div class="body"><ul>
+<li>좋아하는 게임이고, 할 만한 콘텐츠도 많음</li><li>원작 CBT 1월 시작 · 본서버 2분기(예상)</li><li>버추얼 포포의 캐릭터를 다진 뒤 본서버에서 콘텐츠 진행</li></ul></div></div>
+<div class="card" style="--c:var(--pink)"><div class="top"><h3 class="h">멸망전</h3><span class="sub px">서폿 라인</span></div><div class="body"><ul>
+<li>골플로 티어 올리기 · 판수 박기</li><li>CK 가능한 건 간간이 참여</li></ul></div></div>
+<div class="card" style="--c:var(--yellow);--tc:var(--deep)"><div class="top"><h3 class="h">로좋소</h3><span class="sub px">열심히!</span></div><div class="body"><ul>
+<li>정통 버추얼 분들이 대부분</li><li>버추얼 포포의 포텐셜 끌어내기</li></ul></div></div>
+</div>
+</div></section>
+
+<section id="special" tabindex="-1"><div class="wrap">
+<div class="sec-head"><span class="num h">04</span><h2 class="h">시즌 콘텐츠</h2><p>포포를 떠올리게 할 굵직한 콘텐츠</p></div>
+<div class="grid2">
+<div class="card" style="--c:var(--pink)"><div class="top"><h3 class="h">신년 노래 대회</h3><span class="sub px">설날 예정</span></div><div class="body"><ul>
+<li>국악 · 트로트 노래 대회</li><li>VR맵 제작, 참여자도 VR 캐릭터로 입장</li><li>게스트 · 심사위원은 정통 버추얼로 섭외</li></ul></div></div>
+<div class="card" style="--c:var(--sky)"><div class="top"><h3 class="h">AI 똥겜 만들기</h3></div><div class="body"><ul>
+<li>"똥겜녀 포포의 제가 쌌습니다"</li><li>수용소 내수용 or 진짜 개똥겜</li><li>장르 · 목적 · 엔딩 조건은 핀볼로</li></ul></div></div>
+<div class="card" style="--c:var(--mint)"><div class="top"><h3 class="h">마인크래프트 서버</h3><span class="sub px">일일 · 다이아 · 도감</span></div><div class="body"><ul>
+<li>치치님과 다이아 · 도감 서버 제작 중 (날짜 미정)</li><li>일일 콘텐츠 — 기획은 많음, 실행 · 일정 정리 필요</li><li>장기 서버는 비용 · 기간 문제로 보류</li></ul></div></div>
+<div class="card" style="--c:var(--yellow);--tc:var(--deep)"><div class="top"><h3 class="h">서브컬처 게임</h3><span class="sub px">하나는 꼭 해보고 싶음</span></div><div class="body"><ul>
+<li>찐 버추얼 팬은 특정 게임을 좋아하는 경우가 많음</li><li>후보: <span class="badge">명조</span><span class="badge">실버팰리스</span><span class="badge">원신</span><span class="badge">젠존제</span><span class="badge">블루아카</span></li><li>관계자 컨택 시 드롭스 · 지원금 · 워크샵 · 홍보 지원</li></ul></div></div>
+</div>
+</div></section>
+
+</main><footer class="slide-footer"><p class="px">2027, 말랑하고 단단하게 · 포포 · 장지수용소</p></footer>
+<aside id="image-preview" class="image-preview" aria-label="콘텐츠 예시" hidden></aside>
+<template id="preview-room"><figure><img src="roadmap-asset-4.png" alt="포포가 예전에 살던 본가 방 배치 · 스케치업 작업 예시"><figcaption>포포가 예전에 살던 본가 방 배치 · 스케치업 작업 예시</figcaption></figure></template>
+<template id="preview-archive"><figure><img src="roadmap-asset-5.png" alt="똥겜녀 아카이브 첫 화면"><figcaption>똥겜녀 아카이브 첫 화면</figcaption></figure><figure><img src="roadmap-asset-6.png" alt="게임 상세 · 리뷰, 점수, 다시보기"><figcaption>게임 상세 · 리뷰, 점수, 다시보기</figcaption></figure></template>
+<script>
+const deck = document.querySelector("#slides");
+const slides = [...deck.children];
+const tabs = [...document.querySelectorAll("nav ul a")];
+
+const preview = document.querySelector("#image-preview");
+const previewCards = [...deck.querySelectorAll("[data-preview]")];
+let previewOwner = null;
+let pinnedPreview = false;
+
+function closePreview() {
+  if (previewOwner) previewOwner.querySelector("button").setAttribute("aria-expanded","false");
+  previewOwner = null;
+  pinnedPreview = false;
+  preview.hidden = true;
+  preview.replaceChildren();
+}
+
+function openPreview(card,pin = false) {
+  closePreview();
+  previewOwner = card;
+  pinnedPreview = pin;
+  preview.dataset.kind = card.dataset.preview;
+  preview.replaceChildren(document.getElementById("preview-" + card.dataset.preview).content.cloneNode(true));
+  preview.hidden = false;
+  card.querySelector("button").setAttribute("aria-expanded","true");
+}
+
+previewCards.forEach(card => {
+  card.addEventListener("pointerenter",event => {
+    if (event.pointerType === "mouse" && !pinnedPreview) openPreview(card);
+  });
+  card.addEventListener("pointerleave",() => {
+    if (previewOwner === card && !pinnedPreview) closePreview();
+  });
+  card.querySelector("button").addEventListener("click",() => {
+    if (previewOwner === card && pinnedPreview) closePreview();
+    else openPreview(card,true);
+  });
+});
+document.addEventListener("keydown",event => {
+  if (event.key === "Escape" && previewOwner) closePreview();
+});
+
+function showSlide(id) {
+  closePreview();
+  const next = slides.find(slide => slide.id === id) || slides[0];
+  slides.forEach(slide => { slide.hidden = slide !== next; });
+  tabs.forEach(tab => {
+    if (tab.hash === "#" + next.id) tab.setAttribute("aria-current","page");
+    else tab.removeAttribute("aria-current");
+  });
+  deck.scrollTop = 0;
+}
+
+window.addEventListener("hashchange",() => showSlide(location.hash.slice(1)));
+tabs.forEach((tab,index) => tab.addEventListener("keydown",event => {
+  const next = {ArrowLeft:(index+tabs.length-1)%tabs.length,ArrowRight:(index+1)%tabs.length,
+    Home:0,End:tabs.length-1}[event.key];
+  if (next === undefined) return;
+  event.preventDefault();
+  tabs[next].focus();
+  location.hash = tabs[next].hash;
+}));
+showSlide(location.hash.slice(1));
+document.body.classList.add("deck-ready");
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
