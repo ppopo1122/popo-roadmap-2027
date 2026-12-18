@@ -186,6 +186,47 @@ nav a:focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
 .image-preview figcaption{color:var(--lav);font-size:13px;padding:4px 0}
 @media(max-width:630px){.image-preview{inset:auto 9px 38px;width:auto;padding:7px}.image-preview[data-kind=archive]{grid-template-columns:1fr}.image-preview[data-kind=archive] img{max-height:23dvh}}
 </style>
+<style id="mobile-layout">
+/* Keep the same palette and panel order in mobile browsers. */
+html{color-scheme:dark}
+body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:630px){
+  nav .wrap{padding:8px 14px 0;gap:0}
+  nav .logo{min-height:28px}
+  nav ul{display:grid;grid-template-columns:.69fr 1.03fr .89fr 1.05fr 1.05fr;gap:2px;width:100%;overflow:visible}
+  nav ul a{text-align:center;font-size:clamp(10px,3.03vw,13px);padding:9px 2px;line-height:1.25}
+  .hero .wrap{gap:16px;align-content:center;padding-block:22px}
+  .hero h1{font-size:clamp(37px,10.9vw,61px)}
+  .hero p.lead{font-size:16px;padding-bottom:13px}
+  .hero .chips{gap:6px}
+  .hero .chip{font-size:12px;padding:4px 8px}
+  .hero img{width:min(72%,280px);max-height:32dvh}
+  #slides>section{align-items:start;padding:17px 0}
+  .sec-head{gap:6px 12px;margin-bottom:13px}
+  .sec-head .num{font-size:42px}
+  .sec-head h2{font-size:clamp(29px,8.8vw,39px)}
+  .sec-head p{font-size:14px;flex-basis:100%}
+  .card .top{padding:9px 13px}
+  .card .top h3{font-size:22px}
+  .card .body{padding:7px 13px 10px}
+  .card li{font-size:15px;line-height:1.46;padding-block:6px}
+  .card li:before{top:13px}
+  .goal{margin-top:15px}
+  .goal h3{font-size:21px}
+  .step .q{font-size:12px}
+  .step .n,.step.last .n{font-size:clamp(15px,4.25vw,23px)}
+  .step .s{font-size:11px}
+  .big{padding:14px 15px}
+  .big li{font-size:15px;line-height:1.46}
+  .parts{gap:5px}
+  .parts span{font-size:14px;padding:5px 8px}
+  .slide-footer{font-size:10px;padding:5px 10px calc(6px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:355px){
+  nav .wrap{padding-inline:9px}
+  .wrap{padding-inline:13px}
+}
+</style>
 </head>
 <body>
 <nav><div class="wrap"><a href="#top" class="logo h"><i></i>포포 2027</a>
