@@ -193,6 +193,26 @@ nav a:focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
 html{color-scheme:dark;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body.deck-ready.desktop-preview{min-height:0;height:min(100dvh,800px)}
 </style>
+<style id="touch-preview-layout">
+.image-preview.touch-preview{
+  inset:auto;
+  top:var(--preview-y,50%);left:var(--preview-x,50%);
+  transform:translate(-50%,-50%);
+  grid-template-columns:1fr;
+  width:min(var(--preview-width,92vw),1100px);
+  max-height:var(--preview-height,85dvh);
+  overflow:auto;overscroll-behavior:contain;
+  pointer-events:auto;
+}
+.image-preview.touch-preview img{max-height:calc(var(--preview-height,85dvh) * .72)}
+.image-preview.touch-preview[data-kind=archive] img{max-height:calc(var(--preview-height,85dvh) * .38)}
+.image-preview.touch-preview figcaption{font-size:clamp(13px,calc(12px * var(--preview-ui,1)),40px)}
+.image-preview.touch-preview .preview-close{
+  justify-self:end;padding:4px 10px;
+  font:inherit;font-size:clamp(14px,calc(14px * var(--preview-ui,1)),48px);
+  background:var(--purple);color:white;border:1px solid var(--lav);border-radius:4px;cursor:pointer
+}
+</style>
 </head>
 <body>
 <nav><div class="wrap"><a href="#top" class="logo h"><i></i>포포 2027</a>
@@ -293,7 +313,23 @@ const previewCards = [...deck.querySelectorAll("[data-preview]")];
 let previewOwner = null;
 let pinnedPreview = false;
 
+function positionTouchPreview() {
+  if (!preview.classList.contains("touch-preview")) return;
+  const viewport = window.visualViewport;
+  const width = viewport?.width ?? window.innerWidth;
+  const height = viewport?.height ?? window.innerHeight;
+  preview.style.setProperty("--preview-x",((viewport?.offsetLeft ?? 0) + width / 2) + "px");
+  preview.style.setProperty("--preview-y",((viewport?.offsetTop ?? 0) + height / 2) + "px");
+  preview.style.setProperty("--preview-width",width * 0.92 + "px");
+  preview.style.setProperty("--preview-height",height * 0.87 + "px");
+  preview.style.setProperty("--preview-ui",String(1 / (viewport?.scale ?? 1)));
+}
+window.visualViewport?.addEventListener("resize",positionTouchPreview);
+window.visualViewport?.addEventListener("scroll",positionTouchPreview);
+window.addEventListener("resize",positionTouchPreview);
+
 function closePreview() {
+  preview.classList.remove("touch-preview");
   if (previewOwner) previewOwner.querySelector("button").setAttribute("aria-expanded","false");
   previewOwner = null;
   pinnedPreview = false;
@@ -307,6 +343,19 @@ function openPreview(card,pin = false) {
   pinnedPreview = pin;
   preview.dataset.kind = card.dataset.preview;
   preview.replaceChildren(document.getElementById("preview-" + card.dataset.preview).content.cloneNode(true));
+  if (pin && navigator.maxTouchPoints > 0) {
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "preview-close";
+    close.textContent = "닫기";
+    close.addEventListener("click",() => {
+      closePreview();
+      card.querySelector("button").focus({preventScroll:true});
+    });
+    preview.prepend(close);
+    preview.classList.add("touch-preview");
+    positionTouchPreview();
+  }
   preview.hidden = false;
   card.querySelector("button").setAttribute("aria-expanded","true");
 }
